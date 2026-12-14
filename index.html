@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Una biblioteca para ti</title>
+  <meta name="description" content="Una pequeña biblioteca privada.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6eef3">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Playfair+Display:wght@600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Fondo -->
+  <div class="fondo" aria-hidden="true">
+    <span class="halo halo-1"></span>
+    <span class="halo halo-2"></span>
+    <span class="halo halo-3"></span>
+  </div>
+  <canvas id="particulas" aria-hidden="true"></canvas>
+  <div class="grano" aria-hidden="true"></div>
+
+  <!-- Carga -->
+  <div id="carga" class="carga" aria-hidden="true">
+    <div class="carga-mariposa" id="carga-mariposa"></div>
+  </div>
+
+  <main>
+    <!-- ===================== PUERTA ===================== -->
+    <section id="vista-puerta" class="vista vista-puerta" hidden aria-labelledby="puerta-titulo">
+      <div class="puerta-tarjeta">
+        <span class="esquina e1" aria-hidden="true"></span><span class="esquina e2" aria-hidden="true"></span>
+        <span class="esquina e3" aria-hidden="true"></span><span class="esquina e4" aria-hidden="true"></span>
+
+        <div class="puerta-mariposa" id="puerta-mariposa" aria-hidden="true"></div>
+        <p class="antetitulo" id="puerta-antetitulo"></p>
+        <h1 id="puerta-titulo"></h1>
+        <div class="divisor-svg" aria-hidden="true"></div>
+        <p class="puerta-mensaje" id="puerta-mensaje"></p>
+
+        <form id="form-puerta" class="form-puerta" autocomplete="off" novalidate>
+          <label for="campo-llave" class="sr">Llave de entrada</label>
+          <div class="campo-llave-marco">
+            <input id="campo-llave" name="llave-entrada" type="password" placeholder="Escribe la llave"
+                   autocomplete="off" autocapitalize="off" spellcheck="false" data-foco
+                   aria-describedby="puerta-error puerta-pista">
+          </div>
+          <button type="submit" class="boton">Entrar</button>
+        </form>
+        <p class="puerta-error" id="puerta-error" role="alert" aria-live="assertive"></p>
+        <p class="puerta-pista" id="puerta-pista"></p>
+      </div>
+    </section>
+
+    <!-- ===================== BIBLIOTECA ===================== -->
+    <section id="vista-biblioteca" class="vista vista-biblioteca" hidden aria-labelledby="bib-saludo">
+      <div class="escena" aria-hidden="true"></div>
+      <header class="bib-cabecera">
+        <div class="bib-barra">
+          <span class="bib-marca">Biblioteca</span>
+          <button type="button" class="btn-carta btn-discreto">Escríbeme</button>
+        </div>
+
+        <div class="bib-intro">
+          <h1 id="bib-saludo"></h1>
+          <p class="bib-subtitulo" id="bib-subtitulo"></p>
+          <div class="bib-ramita" id="bib-ramita" aria-hidden="true"></div>
+          <p class="bib-frase" id="bib-frase"></p>
+          <p class="bib-firma" id="bib-firma"></p>
+        </div>
+      </header>
+
+      <!-- Mueble de madera clara con la estantería -->
+      <div class="mueble">
+        <div class="mueble-arco" aria-hidden="true">
+          <span class="guirnalda guirnalda-izq"></span>
+          <span class="guirnalda guirnalda-der"></span>
+        </div>
+        <div class="mueble-interior">
+          <div class="mueble-luz" aria-hidden="true"></div>
+          <div class="destellos" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <span class="mariposa-flotante mf-1" aria-hidden="true"></span>
+          <span class="mariposa-flotante mf-2" aria-hidden="true"></span>
+
+          <div class="placa" aria-label="Progreso de lectura">
+            <div class="progreso-puntos" id="progreso-puntos"></div>
+            <p class="progreso-texto" id="progreso-texto"></p>
+            <div class="progreso-barra" id="progreso-barra"><span></span></div>
+          </div>
+
+          <div class="estanteria" id="estanteria"></div>
+
+          <!-- Nota especial -->
+          <aside class="nota" id="nota" hidden>
+            <div class="nota-papel">
+              <span class="nota-cinta" aria-hidden="true"></span>
+              <span class="nota-sello" id="nota-sello" aria-hidden="true"></span>
+              <p class="nota-mensaje" id="nota-mensaje"></p>
+              <div class="nota-separador" aria-hidden="true"></div>
+              <p class="nota-pregunta" id="nota-pregunta"></p>
+              <button type="button" class="nota-boton" id="nota-responder">Responder con una carta</button>
+            </div>
+          </aside>
+        </div>
+        <div class="mueble-zocalo" aria-hidden="true"></div>
+      </div>
+
+      <footer class="bib-pie">
+        <div class="divisor-svg" aria-hidden="true"></div>
+        <p>¿Quieres decirme algo?</p>
+        <button type="button" class="btn-carta boton boton-suave">Escribir un mensaje</button>
+        <p class="estado-correo" id="estado-correo" hidden>El envío de mensajes por correo todavía necesita configuración.</p>
+      </footer>
+    </section>
+
+    <!-- ===================== LECTOR ===================== -->
+    <section id="vista-lector" class="vista vista-lector" hidden aria-labelledby="lector-titulo">
+      <header class="lector-cabecera">
+        <button type="button" class="btn-discreto" id="btn-volver"></button>
+        <p class="lector-titulo" id="lector-titulo"></p>
+        <button type="button" class="btn-carta btn-discreto btn-icono" aria-label="Escribir un mensaje"></button>
+      </header>
+      <div class="lector-progreso" id="lector-progreso" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso del libro"><span></span></div>
+
+      <div class="mesa">
+        <div class="libro3d" id="libro3d" aria-live="polite"></div>
+      </div>
+
+      <footer class="lector-pie" id="lector-pie">
+        <button type="button" class="boton boton-suave boton-nav" id="btn-anterior"></button>
+        <div class="lector-centro">
+          <span id="lector-contador"></span>
+          <span class="lector-capitulo" id="lector-capitulo"></span>
+        </div>
+        <button type="button" class="boton boton-nav" id="btn-siguiente"></button>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ===================== CARTA (mensaje personal) ===================== -->
+  <dialog id="carta" class="carta" aria-labelledby="carta-titulo">
+    <form id="form-carta" class="carta-papel" novalidate>
+      <button type="button" class="carta-cerrar btn-discreto btn-icono" id="carta-cerrar" aria-label="Cerrar"></button>
+      <div class="carta-sello" id="carta-sello" aria-hidden="true"></div>
+      <h2 id="carta-titulo">Una carta para mí</h2>
+      <p class="carta-intro" id="carta-intro">Escribe lo que quieras. Llegará directamente a mi correo.</p>
+
+      <p class="carta-config" id="carta-config" hidden>
+        Esta función todavía necesita configuración (EmailJS). Mientras tanto no se puede enviar ningún mensaje.
+      </p>
+
+      <label class="sr" for="carta-texto">Tu mensaje</label>
+      <textarea id="carta-texto" name="mensaje" rows="7" placeholder="Escribe aquí…" required></textarea>
+      <div class="carta-fila">
+        <label class="sr" for="carta-firma">Firma (opcional)</label>
+        <input id="carta-firma" name="firma" type="text" placeholder="Firma (opcional)" maxlength="80" autocomplete="off">
+        <span class="carta-contador" id="carta-contador"></span>
+      </div>
+
+      <!-- Trampa para bots: oculta para las personas -->
+      <div class="trampa" aria-hidden="true">
+        <label for="carta-web">No rellenes este campo</label>
+        <input id="carta-web" name="web" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div id="captcha" class="captcha" hidden></div>
+
+      <button type="submit" class="boton" id="carta-enviar">Enviar mensaje</button>
+      <p class="carta-estado" id="carta-estado" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <!-- ===================== CANDADO (libro con contraseña) ===================== -->
+  <dialog id="candado" class="carta candado" aria-labelledby="candado-titulo">
+    <form id="form-candado" class="carta-papel" autocomplete="off" novalidate>
+      <button type="button" class="carta-cerrar btn-discreto btn-icono" id="candado-cerrar" aria-label="Cerrar"></button>
+      <div class="carta-sello" id="candado-sello" aria-hidden="true"></div>
+      <p class="antetitulo" id="candado-antetitulo"></p>
+      <h2 id="candado-titulo">Este libro tiene candado</h2>
+      <div class="separador-corazon" id="candado-corazon" aria-hidden="true"></div>
+      <p class="carta-intro">Escribe la contraseña para abrirlo.</p>
+      <p class="candado-pista" id="candado-pista"></p>
+      <label class="sr" for="campo-candado">Contraseña del libro</label>
+      <div class="campo-llave-marco">
+        <input id="campo-candado" name="llave-libro" type="password" inputmode="numeric" placeholder="Contraseña"
+               autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <button type="submit" class="boton" id="candado-abrir">Abrir el libro</button>
+      <p class="carta-estado error" id="candado-error" role="alert" aria-live="assertive"></p>
+    </form>
+  </dialog>
+
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+
+  <noscript><p class="sin-js">Esta biblioteca necesita JavaScript para abrirse.</p></noscript>
+
+  <!-- Configuración y contenidos (edita estos archivos) -->
+  <script src="js/config.js"></script>
+  <script src="contenido/libros/libro-01.js"></script>
+  <script src="contenido/libros/libro-02.js"></script>
+  <script src="contenido/libros/libro-03.js"></script>
+  <script src="contenido/libros/proximos.js"></script>
+
+  <!-- Código de la aplicación (no hace falta tocarlo) -->
+  <script src="js/ornamentos.js"></script>
+  <script src="js/notificaciones.js"></script>
+  <script src="js/libro3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
